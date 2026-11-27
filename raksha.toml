@@ -1,0 +1,8 @@
+[submission]
+name  = "ccgc-secret-wards"
+setup = "pip install -r requirements.txt"
+run   = "python3 main.py --input {input} --output {output}"
+
+[submission.env]
+PYTHONHASHSEED = "0"
+RAKSHA_POLICY  = "config/policy.yaml"

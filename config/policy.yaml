@@ -1,0 +1,35 @@
+# Counterfactual Clinical Graph Compiler (CCGC) — Privacy & Linkage Policy
+schema_version: 1
+
+# Quasi-identifier generalization & date shifting
+age_band_years_default: 5
+age_band_ladder: [5, 10, 15, 20]
+elderly_top_code: 85
+date_shift_min_abs_days: 17
+date_shift_max_abs_days: 180
+pin_generalize_mode: "prefix3"        # 229073 -> 229*** (or suppress to [PIN] under high risk)
+village_generalize_mode: "district"   # escalate village -> tehsil/district -> state under risk
+dob_generalize_mode: "birth_decade"   # never emit exact DOB; use age-band / year-band safe surrogate
+
+# Counterfactual Voter-List Attacker thresholds
+k_anonymity_floor: 5
+rare_diagnosis_max_prevalence: 3
+extreme_los_days_threshold: 12
+extreme_age_threshold: 80
+max_simulated_reid_risk: 0.12
+
+# Fellegi-Sunter Graph Linkage & Hard Veto thresholds
+linkage:
+  match_threshold_strong_id: 6.0
+  match_threshold_composite: 7.5
+  ambiguous_margin_min: 2.0
+  max_age_diff_soft_link: 2
+  max_age_diff_hard_veto: 6
+  min_cluster_edge_density: 0.50
+
+# Ingestion & Safety Guardrails
+ingestion:
+  max_json_depth: 64
+  max_file_bytes: 52428800
+  quarantine_corrupt_bytes: true
+  quarantine_mislabeled_ext: true
